@@ -57,3 +57,10 @@ and re-read from offset zero.
 - `follow(pattern, timestamp_parser=None, clock=None)` — a generator that
   yields events from a single `poll()` and then stops when no more are
   available. It does not sleep.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
